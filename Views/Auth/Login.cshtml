@@ -1,0 +1,14 @@
+﻿@{ ViewData["Title"] = "Giriş Yap"; }
+<div class="row justify-content-center mt-5">
+    <div class="col-md-4">
+        <div class="card bg-dark border-secondary p-5 rounded-4 shadow-lg">
+            <h2 class="text-white mb-4 fw-bold text-center">Giriş Yap</h2>
+            <form asp-action="Login" method="post">
+                <div class="mb-4">
+                    <input type="text" name="username" class="form-control form-control-lg bg-dark text-white border-secondary" placeholder="Kullanıcı Adı (Örn: Neo)" required />
+                </div>
+                <button type="submit" class="btn btn-brand btn-lg w-100 fw-bold">Platforma Gir</button>
+            </form>
+        </div>
+    </div>
+</div>

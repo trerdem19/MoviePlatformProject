@@ -1,0 +1,68 @@
+﻿@model MoviePlatformProject.Models.Movie
+@{ 
+    var avg = Model.Reviews.Any() ? Math.Round(Model.Reviews.Average(r => r.Rating), 1) : 0;
+    bool isFav = ViewBag.IsFavorite ?? false;
+}
+<div class="row mb-5">
+    <div class="col-md-4">
+        <img src="@Model.ImageUrl" class="img-fluid rounded-4 shadow-lg w-100" style="object-fit:cover; border: 1px solid #333;" />
+    </div>
+    <div class="col-md-8 text-white">
+        <h1 class="fw-bold display-4 mb-3">@Model.Title</h1>
+        <div class="d-flex align-items-center gap-3 mb-4">
+            <span class="badge bg-light text-dark fs-6">@Model.Category</span>
+            <span class="star-rating fs-5 fw-bold"><i class="bi bi-star-fill"></i> @(avg > 0 ? avg.ToString("0.0") : "Henüz Puanlanmadı") / 5.0</span>
+        </div>
+        <p class="fs-5 text-muted mb-4" style="line-height: 1.8;">@Model.Description</p>
+        
+        <a asp-action="ToggleFavorite" asp-route-movieId="@Model.Id" class="btn btn-lg @(isFav ? "btn-outline-danger" : "btn-brand") fw-bold px-4">
+            <i class="bi @(isFav ? "bi-heartbreak-fill" : "bi-heart-fill")"></i> @(isFav ? "Favorilerden Çıkar" : "Favorilere Ekle")
+        </a>
+    </div>
+</div>
+
+<hr class="border-secondary mb-5"/>
+
+<div class="row">
+    <div class="col-md-6">
+        <h4 class="text-white mb-4">Kullanıcı Yorumları</h4>
+        @if(!Model.Reviews.Any()) { <p class="text-muted">İlk yorumu sen yap!</p> }
+        @foreach(var rev in Model.Reviews.OrderByDescending(r => r.CreatedAt)) {
+            <div class="card bg-dark border-secondary mb-3">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between mb-2">
+                        <strong class="text-white">@rev.Username</strong>
+                        <span class="star-rating small">
+                            @for(int i=0; i<rev.Rating; i++) { <i class="bi bi-star-fill"></i> }
+                        </span>
+                    </div>
+                    <p class="text-muted mb-0">@rev.Comment</p>
+                    <small class="text-secondary mt-2 d-block">@rev.CreatedAt.ToString("dd MMM yyyy")</small>
+                </div>
+            </div>
+        }
+    </div>
+    
+    <div class="col-md-6">
+        <div class="card bg-dark border-secondary p-4 rounded-4">
+            <h5 class="text-white mb-3">İnceleme Yaz</h5>
+            <form asp-action="AddReview" method="post">
+                <input type="hidden" name="movieId" value="@Model.Id" />
+                <div class="mb-3">
+                    <label class="text-muted mb-2">Puanınız (1-5)</label>
+                    <select name="rating" class="form-select bg-dark text-white border-secondary">
+                        <option value="5">⭐⭐⭐⭐⭐ Mükemmel</option>
+                        <option value="4">⭐⭐⭐⭐ İyi</option>
+                        <option value="3">⭐⭐⭐ İdare Eder</option>
+                        <option value="2">⭐⭐ Kötü</option>
+                        <option value="1">⭐ Berbat</option>
+                    </select>
+                </div>
+                <div class="mb-3">
+                    <textarea name="comment" rows="4" class="form-control bg-dark text-white border-secondary" placeholder="Film hakkında ne düşünüyorsun?" required></textarea>
+                </div>
+                <button type="submit" class="btn btn-outline-light w-100 fw-bold">Gönder</button>
+            </form>
+        </div>
+    </div>
+</div>

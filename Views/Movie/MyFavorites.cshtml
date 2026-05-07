@@ -1,0 +1,15 @@
+﻿@model IEnumerable<MoviePlatformProject.Models.Movie>
+<h3 class="text-white mb-4 fw-bold"><i class="bi bi-heart-fill text-danger"></i> Favori Listem</h3>
+<div class="row">
+    @if(!Model.Any()) { <div class="col-12 text-muted">Henüz favorilere film eklemedin.</div> }
+    @foreach(var item in Model) {
+        <div class="col-md-3 mb-4">
+            <a asp-action="Details" asp-route-id="@item.Id" class="text-decoration-none">
+                <div class="card movie-card shadow">
+                    <img src="@item.ImageUrl" class="card-img-top movie-img" alt="@item.Title">
+                    <div class="card-body p-3"><h5 class="card-title text-white fw-bold">@item.Title</h5></div>
+                </div>
+            </a>
+        </div>
+    }
+</div>
